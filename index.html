@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galería de Arte</title>
+<style>
+  body{font-family:Arial;background:#111;color:#fff;text-align:center;padding:20px}
+  .caja{background:#222;padding:20px;border-radius:12px;max-width:1000px;margin:auto}
+  input,select,button{padding:8px;margin:5px;border-radius:6px;border:none}
+  button{background:#e6b800;cursor:pointer;font-weight:bold}
+  button:hover{background:#ffcc00}
+  .btn-sec{background:#444;color:#fff}
+  .btn-sec:hover{background:#666}
+  table{width:100%;border-collapse:collapse;margin-top:15px;background:#fff;color:#000;font-size:13px}
+  th,td{border:1px solid #999;padding:6px}
+  th{background:#333;color:#fff}
+  .hidden{display:none}
+  .menu button{display:block;width:250px;margin:10px auto}
+  hr{border:0;border-top:1px solid #444;margin:20px 0}
+  .lista-usuarios{font-size:13px;color:#ccc;margin-top:10px}
+  .tag-user{display:inline-flex;align-items:center;background:#333;padding:4px 10px;border-radius:15px;margin:4px;border:1px solid #555;gap:8px}
+  .tag-user-name{cursor:pointer}
+  .tag-user-name:hover{color:#ffcc00;text-decoration:underline}
+  .btn-del-user{background:#d93838;color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:11px;line-height:20px;padding:0;cursor:pointer;font-weight:bold}
+  .btn-del-user:hover{background:#ff4d4d}
+</style>
+</head>
+<body>
+
+<!-- LOGIN Y REGISTRO -->
+<div id="login" class="caja">
+  <h1>🎨 Galería de Arte</h1>
+  
+  <!-- INICIAR SESIÓN -->
+  <h3>Iniciar Sesión</h3>
+  <p>Introduce tu contraseña (intentos restantes: <span id="intentosRestantes">5</span>/5):</p>
+  <input type="text" id="loginUser" placeholder="Usuario (ej. admin)" oninput="actualizarContadorIntentos()"><br>
+  <input type="password" id="pass" placeholder="Contraseña"><br>
+  <button id="btnEntrar" onclick="entrar()">Entrar</button>
+  <p id="msgLogin"></p>
+
+  <hr>
+
+  <!-- REGISTRAR NUEVO USUARIO -->
+  <h3>Registrar Nuevo Usuario</h3>
+  <input type="text" id="regUser" placeholder="Nombre de nuevo usuario"><br>
+  <input type="text" id="regPass" placeholder="Contraseña aleatoria" readonly>
+  <button type="button" class="btn-sec" onclick="generarPassAleatoria()">🎲 Generar Contraseña</button><br>
+  <button onclick="registrarUsuario()">Registrar Usuario</button>
+  <p id="msgRegistro"></p>
+
+  <!-- LISTA DE USUARIOS GUARDADOS -->
+  <div class="lista-usuarios">
+    <p><strong>Usuarios guardados en la página (clic en el nombre para seleccionar o en ✖ para eliminar):</strong></p>
+    <div id="contenedorUsuarios"></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="caja hidden">
+  <h2>=== MENU DE GALERIA DE ARTE ===</h2>
+  <p id="bienvenidaUsuario"></p>
+  <div class="menu">
+    <button onclick="mostrar('agregar')">1. Agregar obra</button>
+    <button onclick="mostrar('galeria')">2. Mostrar galería</button>
+    <button onclick="mostrar('servicio')">3. Servicio al cliente</button>
+    <button onclick="mostrar('eliminar')">4. Eliminar obra</button>
+    <button onclick="salir()">5. Salir</button>
+  </div>
+  <p id="infoBolsa"></p>
+</div>
+
+<!-- AGREGAR -->
+<div id="agregar" class="caja hidden">
+  <h2>Agregar obra</h2>
+  <input id="autor" placeholder="Autor"><br>
+  <input id="titulo" placeholder="Título"><br>
+  <input id="maytec" placeholder="Material y Técnica"><br>
+  <input id="estilo" placeholder="Estilo Artístico"><br>
+  <input id="fecha" type="number" placeholder="Año de elaboración"><br>
+  <input id="precio" type="number" placeholder="Precio"><br>
+  <br><button onclick="agregarObra()">Agregar</button>
+  <button onclick="volver()">Volver al menú</button>
+  <p id="msgAgregar"></p>
+</div>
+
+<!-- GALERIA -->
+<div id="galeria" class="caja hidden">
+  <h2>--- OBRAS DE ARTE EN LA GALERÍA ---</h2>
+  <div id="tablaGaleria"></div>
+  <h3>Añadir a la bolsa (máx. 10)</h3>
+  <input id="numBolsa" type="number" placeholder="Número de obra">
+  <button onclick="agregarBolsa()">Añadir a la bolsa</button>
+  <button onclick="verBolsa()">Ver bolsa</button>
+  <div id="tablaBolsa"></div>
+  <br><button onclick="volver()">Volver al menú</button>
+</div>
+
+<!-- SERVICIO -->
+<div id="servicio" class="caja hidden">
+  <h2>Servicio al cliente</h2>
+  <p>¿Cuál es su problema?</p>
+  <select id="prob">
+    <option value="1">1. ¿Cómo puedo adquirir una obra?</option>
+    <option value="2">2. ¿Cómo publicar mi obra?</option>
+    <option value="3">3. ¿Cómo puedo eliminar una obra?</option>
+    <option value="4">4. ¿Cómo elegir bien el precio de mi obra?</option>
+    <option value="5">5. ¿Cómo puedo saber a qué estilo pertenece mi obra?</option>
+    <option value="6">6. Estoy teniendo problemas al publicar mi obra</option>
+  </select>
+  <br><button onclick="verSolucion()">Ver solución</button>
+  <p id="solucion"></p>
+  <button onclick="volver()">Volver al menú</button>
+</div>
+
+<!-- ELIMINAR -->
+<div id="eliminar" class="caja hidden">
+  <h2>Eliminar obra</h2>
+  <p>Solo puedes eliminar las obras que TÚ agregaste.</p>
+  <div id="tablaMisObras"></div>
+  <input id="numEliminar" type="number" placeholder="Número de tu obra">
+  <button onclick="eliminarObra()">Eliminar</button>
+  <p id="msgEliminar"></p>
+  <button onclick="volver()">Volver al menú</button>
+</div>
+
+<script>
+// Cargar usuarios guardados desde localStorage o iniciar con 'admin'
+const STORAGE_KEY = "galeria_usuarios_guardados";
+let usuarios = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+  { user: "admin", pass: "3E", intentos: 0 }
+];
+
+// Guardar cambios de usuarios en localStorage
+function guardarUsuariosEnPagina() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(usuarios));
+  mostrarUsuariosGuardados();
+}
+
+// Eliminar un usuario guardado
+function eliminarUsuario(nombreUsuario) {
+  if (nombreUsuario.toLowerCase() === "admin") {
+    alert("El usuario 'admin' principal no se puede eliminar.");
+    return;
+  }
+  if (confirm(`¿Seguro que deseas eliminar al usuario '${nombreUsuario}'?`)) {
+    usuarios = usuarios.filter(u => u.user.toLowerCase() !== nombreUsuario.toLowerCase());
+    guardarUsuariosEnPagina();
+    
+    // Limpiar el campo de login si estaba seleccionado el usuario eliminado
+    const loginInput = document.getElementById("loginUser");
+    if (loginInput.value.toLowerCase() === nombreUsuario.toLowerCase()) {
+      loginInput.value = "";
+      actualizarContadorIntentos();
+    }
+    
+    const msg = document.getElementById("msgRegistro");
+    msg.style.color = "#ffcc00";
+    msg.innerText = `Usuario '${nombreUsuario}' eliminado.`;
+  }
+}
+
+// Mostrar etiquetas de los usuarios guardados con opción de seleccionar o eliminar
+function mostrarUsuariosGuardados() {
+  const contenedor = document.getElementById("contenedorUsuarios");
+  contenedor.innerHTML = "";
+  usuarios.forEach(u => {
+    const tag = document.createElement("span");
+    tag.className = "tag-user";
+
+    const nombreSpan = document.createElement("span");
+    nombreSpan.className = "tag-user-name";
+    nombreSpan.innerText = u.intentos >= 5 ? `🔒 ${u.user} (Bloqueado)` : `👤 ${u.user}`;
+    nombreSpan.title = "Seleccionar usuario";
+    nombreSpan.onclick = () => {
+      document.getElementById("loginUser").value = u.user;
+      actualizarContadorIntentos();
+    };
+    tag.appendChild(nombreSpan);
+
+    // Agregar botón de eliminar para todos los usuarios excepto 'admin'
+    if (u.user.toLowerCase() !== "admin") {
+      const btnDel = document.createElement("button");
+      btnDel.type = "button";
+      btnDel.className = "btn-del-user";
+      btnDel.innerText = "✖";
+      btnDel.title = `Eliminar usuario ${u.user}`;
+      btnDel.onclick = (e) => {
+        e.stopPropagation();
+        eliminarUsuario(u.user);
+      };
+      tag.appendChild(btnDel);
+    }
+
+    contenedor.appendChild(tag);
+  });
+}
+
+// Actualizar visualmente los intentos restantes según el usuario escrito
+function actualizarContadorIntentos() {
+  let uInput = document.getElementById("loginUser").value.trim() || "admin";
+  let cuenta = usuarios.find(item => item.user.toLowerCase() === uInput.toLowerCase());
+  if (cuenta) {
+    document.getElementById("intentosRestantes").innerText = Math.max(0, 5 - cuenta.intentos);
+  } else {
+    document.getElementById("intentosRestantes").innerText = 5;
+  }
+}
+
+let obras=[
+ {titulo:"Monalisa",autor:"Leonardo da Vinci",fecha:1503,maytec:"Oleo sobre tabla de alamo",estilo:"Sfumato",precio:1000000},
+ {titulo:"La noche estrellada",autor:"Vincent Van Gogh",fecha:1889,maytec:"Oleo sobre lienzo",estilo:"Impasto",precio:80000},
+ {titulo:"La Creacion de las Aves",autor:"Remedios Varo",fecha:1957,maytec:"Oleo sobre masonite",estilo:"Oleo",precio:250000},
+ {titulo:"Vampiros Vegetarianos",autor:"Remedios Varo",fecha:1962,maytec:"Oleo sobre lienzo",estilo:"Oleo con pincelada fina",precio:3000000},
+ {titulo:"Visita Inesperada",autor:"Remedios Varo",fecha:1958,maytec:"Oleo sobre masonite",estilo:"Oleo",precio:20000},
+ {titulo:"Cazadora de Astros",autor:"Remedios Varo",fecha:1956,maytec:"Cartulina",estilo:"Gouache y tinta",precio:1500000},
+ {titulo:"Fenomeno de Ingravidez",autor:"Remedios Varo",fecha:1963,maytec:"Oleo sobre masonite",estilo:"Oleo",precio:400000},
+ {titulo:"Retrato de Max Ernst",autor:"Leonora Carrington",fecha:1939,maytec:"Oleo sobre lienzo",estilo:"Oleo",precio:40000},
+ {titulo:"Campbell's Soup Cans",autor:"Andy Warhol",fecha:1962,maytec:"Lienzo",estilo:"Polimero sintetico",precio:60000},
+ {titulo:"El Violinista",autor:"Georges Braque",fecha:1912,maytec:"Oleo sobre lienzo",estilo:"Oleo",precio:500000},
+];
+const INICIALES=10;
+let bolsa=[];
+
+// Función para generar contraseña aleatoria
+function generarPassAleatoria() {
+  const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$!";
+  let passGenerada = "";
+  for (let i = 0; i < 8; i++) {
+    passGenerada += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+  }
+  document.getElementById("regPass").value = passGenerada;
+}
+
+// Función para registrar nuevo usuario y guardarlo
+function registrarUsuario() {
+  let u = document.getElementById("regUser").value.trim();
+  let p = document.getElementById("regPass").value.trim();
+  let msg = document.getElementById("msgRegistro");
+
+  if (!u || !p) {
+    msg.style.color = "#ffcc00";
+    msg.innerText = "Por favor, escribe un usuario y genera una contraseña.";
+    return;
+  }
+
+  let existe = usuarios.some(item => item.user.toLowerCase() === u.toLowerCase());
+  if (existe) {
+    msg.style.color = "#ff4d4d";
+    msg.innerText = "Ese nombre de usuario ya existe.";
+    return;
+  }
+
+  usuarios.push({ user: u, pass: p, intentos: 0 });
+  guardarUsuariosEnPagina();
+
+  msg.style.color = "#4dff88";
+  msg.innerText = `¡Usuario '${u}' guardado con éxito! Guarda tu contraseña: ${p}`;
+  
+  document.getElementById("loginUser").value = u;
+  document.getElementById("regUser").value = "";
+  document.getElementById("regPass").value = "";
+  actualizarContadorIntentos();
+}
+
+// Función de inicio de sesión con 5 intentos por usuario
+function entrar(){
+  let uInput = document.getElementById("loginUser").value.trim();
+  let pInput = document.getElementById("pass").value;
+  let msg = document.getElementById("msgLogin");
+
+  if (uInput === "") uInput = "admin";
+
+  let cuenta = usuarios.find(item => item.user.toLowerCase() === uInput.toLowerCase());
+
+  if (!cuenta) {
+    msg.style.color = "#ff4d4d";
+    msg.innerText = "Usuario no encontrado.";
+    return;
+  }
+
+  if (cuenta.intentos >= 5) {
+    msg.style.color = "#ff4d4d";
+    msg.innerText = `Intentos agotados para '${cuenta.user}', ACCESO DENEGADO.`;
+    document.getElementById("intentosRestantes").innerText = 0;
+    return;
+  }
+
+  if(pInput === cuenta.pass){
+    cuenta.intentos = 0;
+    guardarUsuariosEnPagina();
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("menu").classList.remove("hidden");
+    document.getElementById("bienvenidaUsuario").innerText = `Bienvenido, ${cuenta.user}`;
+  } else {
+    cuenta.intentos++;
+    guardarUsuariosEnPagina();
+    let restantes = 5 - cuenta.intentos;
+    document.getElementById("intentosRestantes").innerText = restantes;
+    msg.style.color = "#ff4d4d";
+    
+    if(cuenta.intentos >= 5){
+      msg.innerText = `Intentos agotados para '${cuenta.user}', ACCESO DENEGADO.`;
+    } else {
+      msg.innerText = `Contraseña Incorrecta. Te quedan ${restantes} intentos.`;
+    }
+  }
+}
+
+function mostrar(id){
+  document.getElementById("menu").classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+  if(id==="galeria") pintarGaleria();
+  if(id==="eliminar") pintarMisObras();
+}
+function volver(){
+  ["agregar","galeria","servicio","eliminar"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+  document.getElementById("menu").classList.remove("hidden");
+  document.getElementById("infoBolsa").innerText="Obras en la bolsa: "+bolsa.length;
+}
+function agregarObra(){
+  if(obras.length>=20){alert("La galería está llena.");return;}
+  let o={autor:document.getElementById("autor").value,titulo:document.getElementById("titulo").value,maytec:document.getElementById("maytec").value,estilo:document.getElementById("estilo").value,fecha:parseInt(document.getElementById("fecha").value),precio:parseInt(document.getElementById("precio").value)};
+  obras.push(o);
+  document.getElementById("msgAgregar").innerText=`Felicitaciones ${o.autor}, tu obra ${o.titulo}, de estilo ${o.estilo}, del año ${o.fecha} ha sido agregada con un precio de $${o.precio} pesos.`;
+}
+function tabla(arr, inicio=0){
+  let h="<table><tr><th>#</th><th>Título</th><th>Autor</th><th>Año</th><th>Material</th><th>Estilo</th><th>Precio</th></tr>";
+  arr.forEach((o,i)=>{h+=`<tr><td>${i+inicio+1}</td><td>${o.titulo}</td><td>${o.autor}</td><td>${o.fecha}</td><td>${o.maytec}</td><td>${o.estilo}</td><td>${o.precio}</td></tr>`});
+  return h+"</table>";
+}
+function pintarGaleria(){document.getElementById("tablaGaleria").innerHTML=tabla(obras);}
+function agregarBolsa(){
+  if(bolsa.length>=10){alert("La bolsa está llena (Max. 10)");return;}
+  let n=parseInt(document.getElementById("numBolsa").value);
+  if(n>=1 && n<=obras.length){bolsa.push(obras[n-1]); alert(`'${obras[n-1].titulo}' añadida a la bolsa.`);}
+  else alert("Número inválido.");
+}
+function verBolsa(){
+  if(bolsa.length===0){document.getElementById("tablaBolsa").innerHTML="<p>Bolsa vacía</p>";return;}
+  document.getElementById("tablaBolsa").innerHTML="<h3>--- OBRAS EN LA BOLSA ---</h3>"+tabla(bolsa);
+}
+function verSolucion(){
+  let s=["","Para adquirir una obra, vaya a la sección 'Galería' y haga clic en 'Comprar'.","Para publicar su obra, debe registrarse como artista y usar el formulario 'Subir Obra'.","Puede eliminar una obra desde su 'Perfil de Artista', en la sección 'Mis Obras'. (Opción 4 del menú principal).","Investigue precios de obras similares en la plataforma y considere la calidad y tamaño de su obra.","Revise nuestra 'Guía de Estilos' que tiene ejemplos y descripciones detalladas en el sitio web oficial.","Asegúrese de que su archivo no exceda el límite de tamaño y de que el formato sea JPG o PNG."];
+  document.getElementById("solucion").innerText="*** Solución Sugerida ***\n"+s[document.getElementById("prob").value];
+}
+function pintarMisObras(){
+  let mis=obras.slice(INICIALES);
+  if(mis.length===0){document.getElementById("tablaMisObras").innerHTML="<p>No has agregado ninguna obra.</p>";return;}
+  document.getElementById("tablaMisObras").innerHTML=tabla(mis);
+}
+function eliminarObra(){
+  let n=parseInt(document.getElementById("numEliminar").value);
+  let total=obras.length-INICIALES;
+  if(n<1||n>total){document.getElementById("msgEliminar").innerText="Número fuera de rango.";return;}
+  let idx=(n-1)+INICIALES;
+  let t=obras[idx].titulo;
+  obras.splice(idx,1);
+  document.getElementById("msgEliminar").innerText=`Obra eliminada con éxito: ${t}`;
+  pintarMisObras();
+}
+function salir(){
+  alert("Saliendo de la galería. ¡Hasta pronto!");
+  document.getElementById("menu").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("pass").value = "";
+  document.getElementById("msgLogin").innerText = "";
+}
+
+// Inicializar lista de usuarios guardados al cargar la página
+mostrarUsuariosGuardados();
+</script>
+</body>
+</html>
