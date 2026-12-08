@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Arte — Catálogo</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body data-pagina="catalogo">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">🎨 Galería de Arte</a>
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" class="activo">Catálogo</a>
+      <a href="carrito.html">Bolsa <span class="badge-bolsa" data-contador-bolsa>0</span></a>
+    </nav>
+  </header>
+
+  <section class="caja">
+    <h2>--- OBRAS DE ARTE EN LA GALERÍA ---</h2>
+    <p>Selecciona el número de obra (#) para agregarla a tu bolsa (máximo 10 obras).</p>
+
+    <div id="tablaGaleria" class="tabla-wrap"></div>
+
+    <h3>Añadir a la bolsa (máx. 10)</h3>
+    <div class="fila-controles">
+      <input id="numBolsa" type="number" placeholder="Número de obra">
+      <button onclick="agregarBolsa()">Añadir a la bolsa</button>
+      <button class="btn-sec" onclick="verBolsa()">Ver bolsa</button>
+      <a href="carrito.html"><button type="button" class="btn-sec">Ir a página de bolsa</button></a>
+    </div>
+
+    <div id="tablaBolsa" class="tabla-wrap"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Arte — Bolsa de Obras</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body data-pagina="carrito">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">🎨 Galería de Arte</a>
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html" class="activo">Bolsa <span class="badge-bolsa" data-contador-bolsa>0</span></a>
+    </nav>
+  </header>
+
+  <section class="caja">
+    <h2>--- TU BOLSA DE OBRAS ---</h2>
+    <p>Revisa las obras seleccionadas antes de continuar.</p>
+
+    <div id="listaCarrito" class="tabla-wrap"></div>
+
+    <div id="resumenCarrito" class="resumen-bolsa"></div>
+
+    <div class="fila-controles">
+      <a href="catalogo.html"><button type="button">Seguir explorando catálogo</button></a>
+      <button type="button" class="btn-sec" onclick="quitarUltimaBolsa()">Quitar última obra</button>
+      <button type="button" class="btn-peligro" onclick="vaciarBolsa()">Vaciar bolsa</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

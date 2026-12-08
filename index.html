@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Arte — Inicio</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body data-pagina="index">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">🎨 Galería de Arte</a>
+    <nav class="nav-links">
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Bolsa <span class="badge-bolsa" data-contador-bolsa>0</span></a>
+    </nav>
+  </header>
+
+  <!-- LOGIN Y REGISTRO -->
+  <section id="login" class="caja caja-estrecha">
+    <h1>🎨 Galería de Arte</h1>
+    <p class="subtexto">Explora piezas clásicas y contemporáneas o publica tus propias obras.</p>
+
+    <h3>Iniciar Sesión</h3>
+    <p>Introduce tu contraseña (intentos restantes: <strong id="intentosRestantes">5</strong>/5):</p>
+    <div class="form-grupo">
+      <input type="text" id="loginUser" placeholder="Usuario (ej. admin)" oninput="actualizarContadorIntentos()">
+      <input type="password" id="pass" placeholder="Contraseña">
+      <button id="btnEntrar" onclick="entrar()">Entrar</button>
+    </div>
+    <p id="msgLogin" class="msg-estado"></p>
+
+    <hr>
+
+    <h3>Registrar Nuevo Usuario</h3>
+    <div class="form-grupo">
+      <input type="text" id="regUser" placeholder="Nombre de nuevo usuario">
+      <div class="fila-controles">
+        <input type="text" id="regPass" placeholder="Contraseña aleatoria" readonly>
+        <button type="button" class="btn-sec" onclick="generarPassAleatoria()">🎲 Generar Contraseña</button>
+      </div>
+      <button onclick="registrarUsuario()">Registrar Usuario</button>
+    </div>
+    <p id="msgRegistro" class="msg-estado"></p>
+
+    <div class="lista-usuarios">
+      <p><strong>Usuarios guardados en la página (clic en el nombre para seleccionar o en ✖ para eliminar):</strong></p>
+      <div id="contenedorUsuarios"></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="caja caja-estrecha hidden">
+    <h2>=== MENU DE GALERIA DE ARTE ===</h2>
+    <p id="bienvenidaUsuario"></p>
+    <div class="menu-grid">
+      <button onclick="mostrar('agregar')">1. Agregar obra</button>
+      <a href="catalogo.html"><button type="button" class="btn-sec" style="width:100%">2. Mostrar galería</button></a>
+      <button onclick="mostrar('servicio')">3. Servicio al cliente</button>
+      <button onclick="mostrar('eliminar')">4. Eliminar obra</button>
+      <a href="carrito.html"><button type="button" class="btn-sec" style="width:100%">Ver bolsa (<span data-contador-bolsa>0</span>/10)</button></a>
+      <button class="btn-peligro" onclick="salir()">5. Salir</button>
+    </div>
+    <p id="infoBolsa">Obras en la bolsa: 0</p>
+  </section>
+
+  <!-- AGREGAR -->
+  <section id="agregar" class="caja caja-estrecha hidden">
+    <h2>Agregar obra</h2>
+    <div class="form-grupo">
+      <input id="autor" placeholder="Autor">
+      <input id="titulo" placeholder="Título">
+      <input id="maytec" placeholder="Material y Técnica">
+      <input id="estilo" placeholder="Estilo Artístico">
+      <input id="fecha" type="number" placeholder="Año de elaboración">
+      <input id="precio" type="number" placeholder="Precio">
+    </div>
+    <div class="fila-controles">
+      <button onclick="agregarObra()">Agregar</button>
+      <button class="btn-sec" onclick="volver()">Volver al menú</button>
+    </div>
+    <p id="msgAgregar" class="msg-estado"></p>
+  </section>
+
+  <!-- SERVICIO -->
+  <section id="servicio" class="caja caja-estrecha hidden">
+    <h2>Servicio al cliente</h2>
+    <p>¿Cuál es su problema?</p>
+    <div class="form-grupo">
+      <select id="prob">
+        <option value="1">1. ¿Cómo puedo adquirir una obra?</option>
+        <option value="2">2. ¿Cómo publicar mi obra?</option>
+        <option value="3">3. ¿Cómo puedo eliminar una obra?</option>
+        <option value="4">4. ¿Cómo elegir bien el precio de mi obra?</option>
+        <option value="5">5. ¿Cómo puedo saber a qué estilo pertenece mi obra?</option>
+        <option value="6">6. Estoy teniendo problemas al publicar mi obra</option>
+      </select>
+      <button onclick="verSolucion()">Ver solución</button>
+    </div>
+    <div id="solucion" class="solucion-box"></div>
+    <button class="btn-sec" onclick="volver()">Volver al menú</button>
+  </section>
+
+  <!-- ELIMINAR -->
+  <section id="eliminar" class="caja hidden">
+    <h2>Eliminar obra</h2>
+    <p>Solo puedes eliminar las obras que TÚ agregaste.</p>
+    <div id="tablaMisObras" class="tabla-wrap"></div>
+    <div class="fila-controles">
+      <input id="numEliminar" type="number" placeholder="Número de tu obra">
+      <button class="btn-peligro" onclick="eliminarObra()">Eliminar</button>
+      <button class="btn-sec" onclick="volver()">Volver al menú</button>
+    </div>
+    <p id="msgEliminar" class="msg-estado"></p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
